@@ -1,17 +1,55 @@
-# ios_app
+# 스니펫 (Snippet)
 
-A new Flutter project.
+## 1. 프로젝트 이름
+**스니펫 (Snippet)** — 실시간 다중 언론사 뉴스 브리핑 및 AI 관점 대조 애플리케이션
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 2. 프로젝트 소개
+**스니펫(Snippet)**은 여러 언론사의 뉴스를 일일이 찾아보는 번거로움과 특정 매체에 치우친 시각으로 이슈를 접하는 문제를 해결하기 위해 개발한 모바일 뉴스 플랫폼입니다.
 
-A few resources to get you started if this is your first Flutter project:
+주요 언론사의 공식 피드를 실시간으로 통합 수집하여 최신 이슈를 한눈에 파악할 수 있으며, AI를 활용해 긴 기사의 핵심 요약과 동일 이슈에 대한 언론사별 비교 분석을 제공합니다.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 3. 주요 기능
+
+* **다중 언론사 실시간 뉴스 수집 및 카테고리 분류**
+  * 9개의 주요 언론사의 공식 RSS XML을 비동기 병렬 처리(`Future.wait`)로 수집하여 최신순으로 정렬합니다.
+  * 7개 관심 분야별 피드 전환과 '지금 많이 보는(인기 급상승) / 최신 / 추천 뉴스' 섹션을 제공합니다.
+* **디바운싱 기반 실시간 통합 뉴스 검색**
+  * 검색어 입력 시 불필요한 API 호출을 줄이는 디바운싱(`Timer`)을 적용했으며, 추천 키워드 칩과 실시간 뉴스 검색 결과를 함께 제공합니다.
+* **기사 본문 및 취재 사진 자동 파싱**
+  * HTML 파서를 활용해 언론사 원문 웹페이지에서 본문 문단, 대표 이미지, 본문 내 취재 사진과 캡션을 자동으로 추출하며, 본문 글자 크기 조절 및 원문 링크 복사 기능을 지원합니다.
+* **AI 핵심 요약**
+  * 기사 본문을 분석하여 가장 중요한 사실 3가지를 불릿 형태로 요약하고, 독자가 기억해야 할 핵심 인사이트 1문장을 도출합니다.
+* **언론사별 관점 대조기**
+  * 현재 열람 중인 기사의 핵심 키워드를 추출해 타 언론사의 동일 이슈 보도를 실시간으로 수집한 뒤, **공통 핵심 팩트**, **언론사별 논조·프레임 차이**, **균형 잡힌 읽기 포인트**를 비교 분석합니다.
+* **계정 연동 및 개인화 활동 관리**
+  * Google OAuth 로그인 및 비로그인 둘러보기 모드를 지원하며, 댓글 별명 설정, 기사 좋아요/싫어요 반응, 댓글 작성·삭제 기능을 제공합니다.
+  * `SharedPreferences`를 활용해 북마크, 좋아요한 기사, 댓글 남긴 기사, 라이트/다크 테마, 알림 설정을 기기 로컬 저장소에 영구 저장합니다.
+
+---
+
+## 4. 기술 스택
+
+| 구분 | 기술 및 라이브러리 | 상세 활용 내용 |
+| :--- | :--- | :--- |
+| **Framework / Language** | Flutter, Dart | 크로스 플랫폼 모바일 앱 구조 설계 및 비동기 상태 관리 |
+| **UI / UX** | Cupertino Widgets | iOS 스타일 네이티브 컴포넌트 및 라이트/다크 모드 지원 |
+| **Network & Parsing** | `http`, `xml`, `html` | 다중 언론사 RSS XML 수집 및 기사 원문 HTML/이미지 파싱 |
+| **Generative AI** | Google Gemini API (`gemini-2.5-flash`) | 기사 3줄 핵심 요약 및 타 언론사 보도 논조 대조 분석 |
+| **Auth & Storage** | `google_sign_in`, `shared_preferences` | Google 계정 로그인 연동 및 사용자 활동(북마크·반응·댓글) 영구 저장 |
+
+---
+
+## 5. 실행 화면 영상
+
+---
+
+## 6. 추가하고픈 기능
+
+* **관심 키워드 기반 백그라운드 푸시 알림 (FCM 연동):** 사용자가 등록한 관심 키워드나 속보가 발생했을 때 앱이 종료된 상태에서도 실시간 푸시 알림을 수신할 수 있도록 Firebase Cloud Messaging을 연동할 계획입니다.
+* **열람 이력 기반 개인화 추천 알고리즘 고도화:** 사용자가 북마크하거나 좋아요를 누른 기사의 카테고리 및 키워드 가중치를 분석해 맞춤형 브리핑 피드를 우선 배치하는 기능을 추가하고자 합니다.
+* **출퇴근길 음성 뉴스 브리핑 (TTS):** AI가 요약한 핵심 뉴스를 음성으로 연속 재생해 주는 오디오 브리핑 모드를 도입해 접근성과 편의성을 높일 계획입니다.
+* **iOS 정식 빌드 및 홈 화면 위젯 지원:** 현재 구현된 Cupertino 기반 UI를 바탕으로 iOS 실기기 배포 및 오늘의 주요 헤드라인을 바로 확인할 수 있는 홈 화면 위젯을 확장하고자 합니다.
